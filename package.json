@@ -1,13 +1,17 @@
 {
   "name": "prana-golden-hour-os",
   "version": "1.0.0",
+  "private": true,
   "description": "End-to-End Post-Crash Golden Hour & Platinum Hour Emergency Response Platform",
-  "main": "server/index.js",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
   "scripts": {
-    "server": "node server/index.js",
-    "dev:client": "vite --port 5173",
-    "build": "vite build",
-    "start": "node server/index.js"
+    "server": "npm --workspace=backend run start",
+    "dev:client": "npm --workspace=frontend run dev",
+    "build": "npm --workspace=frontend run build",
+    "start": "npm --workspace=backend run start"
   },
   "keywords": [
     "emergency-response",
@@ -16,24 +20,5 @@
     "trauma-dispatch"
   ],
   "author": "",
-  "license": "ISC",
-  "type": "module",
-  "dependencies": {
-    "@supabase/supabase-js": "^2.120.1",
-    "@tailwindcss/vite": "^4.3.5",
-    "@vitejs/plugin-react": "^6.3.1",
-    "express": "^5.3.0",
-    "jsqr": "^1.4.0",
-    "leaflet": "^1.9.4",
-    "lucide-react": "^1.93.0",
-    "qrcode": "^1.5.4",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-hook-form": "^7.93.0",
-    "react-leaflet": "^5.0.0",
-    "react-router-dom": "^7.18.8",
-    "recharts": "^3.11.3",
-    "tailwindcss": "^4.3.5",
-    "vite": "^8.4.4"
-  }
+  "license": "ISC"
 }

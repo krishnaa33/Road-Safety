@@ -1211,8 +1211,8 @@ setInterval(() => {
   }
 }, 2500);
 
-// Serve built frontend in production if dist/ exists
-const distDir = path.resolve(process.cwd(), 'dist');
+// Serve built frontend in production if frontend/dist/ exists
+const distDir = path.resolve(import.meta.dirname, '../frontend/dist');
 if (fs.existsSync(distDir)) {
   app.use(express.static(distDir));
   app.get('/{*splat}', (_req, res) => {
